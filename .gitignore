@@ -1,0 +1,11 @@
+# Bí mật — KHÔNG BAO GIỜ commit
+.env
+
+# Dữ liệu tiến độ/ghi chú nằm trong từng folder khóa học
+.coursehub.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.uv/
