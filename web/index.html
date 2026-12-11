@@ -1,52 +1,35 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CourseHub — Quản lý học tập</title>
-  <script>
-    // Đặt theme trước khi vẽ để tránh nháy màn hình.
-    (function () {
-      try {
-        var t = localStorage.getItem("ch_theme");
-        if (t !== "light" && t !== "dark") {
-          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VVT Learning</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <script>
+      // Đặt theme trước khi vẽ để tránh nháy màn hình.
+      (function () {
+        try {
+          var t = localStorage.getItem("ch_theme");
+          if (t !== "light" && t !== "dark") {
+            t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
         }
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {
-        document.documentElement.setAttribute("data-theme", "dark");
-      }
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
-</head>
-<body>
-  <div id="app" data-view="dashboard">
-    <header class="topbar">
-      <button class="brand" id="brand" title="Về trang chủ">
-        <span class="brand-mark">◳</span> Course<span class="brand-accent">Hub</span>
-      </button>
-      <nav class="crumb" id="crumb" aria-label="Điều hướng"></nav>
-      <div class="spacer"></div>
-      <div class="pane-toggles" id="pane-toggles">
-        <button class="icon-btn" id="toggle-left" title="Ẩn/hiện danh sách bài (Alt+1)" aria-pressed="true">
-          <span class="ic">⬚</span><span class="lbl">Bài học</span>
-        </button>
-        <button class="icon-btn" id="toggle-right" title="Ẩn/hiện ghi chú (Alt+2)" aria-pressed="true">
-          <span class="lbl">Ghi chú</span><span class="ic">⬚</span>
-        </button>
-      </div>
-      <span class="ai-pill" id="ai-pill" title="">AI</span>
-      <button class="icon-btn theme-btn" id="theme-btn" title="Đổi sáng/tối" aria-label="Đổi sáng/tối">
-        <span id="theme-ic">☾</span>
-      </button>
-    </header>
-    <main id="main"></main>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/app.js"></script>
-</body>
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-R0HtXE66.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Bnd4PN1K.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

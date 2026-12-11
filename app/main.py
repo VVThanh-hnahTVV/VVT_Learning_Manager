@@ -204,6 +204,8 @@ class KnowledgeUpdate(BaseModel):
     body: str | None = None
     color: str | None = None
     parent: str | None = None
+    lesson_id: str | None = None
+    t: float | None = None
 
 
 @app.get("/api/knowledge")

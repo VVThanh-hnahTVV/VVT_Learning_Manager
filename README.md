@@ -32,9 +32,14 @@ không khóa cứng dữ liệu vào app, copy khóa đi đâu là mang theo ghi
 ## 🧱 Công nghệ
 
 - **Backend**: Python 3.10+ · FastAPI · Uvicorn · chạy bằng [`uv`](https://docs.astral.sh/uv/).
-- **Frontend**: HTML/CSS/JS thuần, không cần bước build.
+- **Frontend**: React 18 + Material UI (MUI) + MUI X Charts, build bằng [Vite](https://vite.dev/).
+  Nguồn ở `frontend/`, build ra thư mục `web/` để FastAPI phục vụ tĩnh.
 - **AI**: Anthropic SDK (Claude). Mặc định model `claude-sonnet-5-5`, đổi được trong `.env`.
 - **Lưu trữ**: file JSON ẩn trong từng folder khóa học (không cần database).
+
+> **Chạy app không cần Node** — bản build đã nằm sẵn trong `web/`. Chỉ khi muốn **sửa giao diện**
+> mới cần build lại: `cd frontend && npm install && npm run build` (hoặc `npm run dev` để build theo
+> dõi thay đổi). Runtime vẫn chỉ cần `./run.sh`.
 
 ---
 
@@ -92,8 +97,10 @@ coursehub-app/
 │  ├─ subtitles.py    # parse SRT, SRT→VTT, dựng transcript cho AI
 │  ├─ ai.py           # Claude: tóm tắt / giải thích / hỏi đáp (SSE streaming)
 │  └─ obsidian.py     # xuất Markdown + .canvas (JSON Canvas)
-├─ web/
-│  ├─ index.html · app.js · styles.css
+├─ frontend/          # nguồn giao diện React + MUI (Vite)
+│  ├─ index.html · vite.config.js · package.json
+│  └─ src/            # App, views (Dashboard, CourseView…), components (Player, Transcript…)
+├─ web/               # BẢN BUILD (Vite) mà FastAPI phục vụ: index.html + assets/ + logo/favicon
 ├─ pyproject.toml · run.sh · .env.example · .gitignore
 ```
 

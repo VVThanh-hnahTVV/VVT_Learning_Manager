@@ -1,0 +1,50 @@
+:root {
+  --font-read: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbars mảnh, hợp cả sáng/tối */
+* {
+  scrollbar-width: thin;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(128, 135, 155, 0.45);
+  border-radius: 20px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 135, 155, 0.7);
+  background-clip: padding-box;
+}
+
+video {
+  display: block;
+  width: 100%;
+  background: #000;
+}
+
+/* Lớp phông đọc cho mô tả/nội dung dài */
+.read {
+  font-family: var(--font-read);
+}
